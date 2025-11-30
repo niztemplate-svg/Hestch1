@@ -1,0 +1,169 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #0f0f1a;
+  color: #ffffff;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #000c1f;
+  padding: 1rem 2rem;
+  color: white;
+  box-shadow: 0 0 10px #00fff7;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.burger div {
+  width: 25px;
+  height: 3px;
+  background: white;
+  margin: 4px;
+}
+
+.hero {
+  background: linear-gradient(to right, #0f0f1a, #1f0033);
+  color: white;
+  text-align: center;
+  padding: 4rem 2rem;
+  box-shadow: 0 0 15px #00fff7;
+}
+
+.hero input, .hero select {
+  padding: 10px;
+  width: 60%;
+  max-width: 400px;
+  margin-top: 1rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #1c1c2e;
+  color: white;
+  box-shadow: 0 0 10px #00fff7;
+  outline: none;
+  transition: box-shadow 0.3s ease;
+}
+
+input:focus, select:focus {
+  box-shadow: 0 0 15px #00fff7;
+}
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.product {
+  background: #1a1a2e;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 0 10px #00fff7;
+  transition: transform 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.5s forwards;
+}
+
+.product:hover {
+  transform: scale(1.03);
+}
+
+.product img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product h3 {
+  margin-top: 10px;
+}
+
+.product button {
+  background: #00fff7;
+  color: #000;
+  border: none;
+  padding: 10px 15px;
+  margin-top: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.product button:hover {
+  transform: scale(1.05);
+  background: #00c6b0;
+}
+
+.about {
+  background-color: #001f33;
+  color: white;
+  padding: 2rem;
+  text-align: center;
+}
+
+footer {
+  background: #000c1f;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: #001f33;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 200px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .burger {
+    display: flex;
+  }
+}
+
+/* Animasi */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
